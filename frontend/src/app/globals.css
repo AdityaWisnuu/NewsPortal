@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Animations for News-Noir */
+@keyframes ticker {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+/* Neon glow effect for primary elements */
+.hover-glow:hover {
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+.hover-glow-strong:hover {
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+/* Image overlay gradient (Noir aesthetic) */
+.noir-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.95) 0%,
+    rgba(10, 10, 10, 0.6) 30%,
+    rgba(10, 10, 10, 0.2) 100%
+  );
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00ffff;
+}
+
+/* Tech grid background pattern */
+.tech-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Glow text effect */
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Base styles */
+body {
+  @apply bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200;
+  min-height: 100vh;
+}
