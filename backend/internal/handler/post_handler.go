@@ -209,7 +209,7 @@ func (h *PostHandler) GetTrending(c *fiber.Ctx) error {
 	}
 
 	// Fetch post details from database
-	posts, err := h.postService.postRepo.FindByIDs(postIDs)
+	posts, err := h.postService.GetPostsByIDs(postIDs)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"error": "Failed to fetch trending posts",

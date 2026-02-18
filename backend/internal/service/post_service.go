@@ -331,3 +331,8 @@ func (s *PostService) ListPostsByStatus(status models.PostStatus, page, limit in
 	offset := (page - 1) * limit
 	return s.postRepo.ListByStatus(status, offset, limit)
 }
+
+// GetPostsByIDs retrieves posts by multiple IDs (for trending posts)
+func (s *PostService) GetPostsByIDs(ids []uint) ([]models.Post, error) {
+	return s.postRepo.FindByIDs(ids)
+}

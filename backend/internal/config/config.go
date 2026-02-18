@@ -15,6 +15,11 @@ type Config struct {
 	JWT      JWTConfig
 	Frontend FrontendConfig
 	Worker   WorkerConfig
+	CORS     CORSConfig
+}
+
+type CORSConfig struct {
+	AllowedOrigins string
 }
 
 type ServerConfig struct {
@@ -89,6 +94,9 @@ func LoadConfig() (*Config, error) {
 		},
 		Worker: WorkerConfig{
 			AnalyticsBatchInterval: parseDuration(getEnv("ANALYTICS_BATCH_INTERVAL", "5m")),
+		},
+		CORS: CORSConfig{
+			AllowedOrigins: getEnv("ALLOWED_ORIGINS", "http://localhost:3000"),
 		},
 	}
 

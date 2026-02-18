@@ -1,4 +1,4 @@
-module github.com/AdityaWisnuu/NewsPortal
+module github.com/AdityaWisnuu/NewsPortal/backend
 
 go 1.22
 
